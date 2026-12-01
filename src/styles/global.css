@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-concrete: #f4f4f2;
+  --color-panel: #ffffff;
+  --color-ink: #111417;
+  --color-muted: #5a6068;
+  --color-hairline: #d8dad6;
+  --color-accent: #ff4d00;
+  --color-live: #1e9e6a;
+
+  --font-display: "Space Grotesk", "Archivo", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+html {
+  background-color: var(--color-concrete);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--color-concrete);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Faint engineering grid behind the hero only.
+   Hard stops draw 1px hairlines; these are lines, not a color wash. */
+.hero-grid {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(17, 20, 23, 0.045) 0,
+      rgba(17, 20, 23, 0.045) 1px,
+      transparent 1px,
+      transparent 56px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(17, 20, 23, 0.045) 0,
+      rgba(17, 20, 23, 0.045) 1px,
+      transparent 1px,
+      transparent 56px
+    );
+}

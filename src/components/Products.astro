@@ -1,0 +1,88 @@
+---
+const products = [
+  {
+    name: "Shiplog",
+    description:
+      "Changelogs for all your apps in one place. Write an update, and it publishes to a public page and a widget your users actually see.",
+    status: "Pay once, no subscription. From $49, one time.",
+    href: "https://shiplog.cc/?ref=raqib-tech",
+    linkLabel: "Visit",
+  },
+  {
+    name: "FlexMyRun",
+    description:
+      "The trophy room for runners. Log a race, attach proof, and your personal record becomes a verified card on your own page.",
+    status: "Free, live at flexmy.run.",
+    href: "https://flexmy.run/?ref=raqib-tech",
+    linkLabel: "Visit",
+  },
+  {
+    name: "BibCircle",
+    description:
+      "Local race bib transfers for Edmonton runners. Post a bib you cannot use, find one you need, no fees and no marketplace cut.",
+    status: "Free, community-run.",
+    href: "https://bibcircle.com/?ref=raqib-tech",
+    linkLabel: "Visit",
+  },
+  {
+    name: "YapWrap",
+    description:
+      "Collect video clips and written notes from friends and family into one shareable collection, for birthdays, graduations, and the days that deserve more than a group chat.",
+    status: "Free to start.",
+    href: "https://yapwrap.imtiazraqib.com/?ref=raqib-tech",
+    linkLabel: "Visit",
+  },
+];
+
+const cols = "lg:grid-cols-[3.5rem_9rem_1fr_13rem_6rem]";
+---
+
+<section id="products" class="border-b border-hairline">
+  <div class="mx-auto max-w-[76rem] px-4 py-16 sm:px-8 sm:py-20">
+    <p class="font-mono text-xs uppercase tracking-wider text-muted">
+      02 · Products
+    </p>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+      Alongside client work, I build and run my own products. Each one is live,
+      and each one taught me something client work could not.
+    </p>
+    <div class="mt-8 border border-hairline bg-panel">
+      <div
+        class={`hidden ${cols} gap-6 border-b border-hairline px-5 py-3 font-mono text-[0.6rem] uppercase tracking-wider text-muted lg:grid`}
+      >
+        <span>Item</span>
+        <span>Name</span>
+        <span>Description</span>
+        <span>Status</span>
+        <span>Link</span>
+      </div>
+      <ul class="divide-y divide-hairline">
+        {
+          products.map((product, i) => (
+            <li
+              class={`px-5 py-5 lg:grid ${cols} lg:items-baseline lg:gap-6`}
+            >
+              <span class="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
+                Item {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="mt-1 block font-medium lg:mt-0">{product.name}</span>
+              <p class="mt-2 text-sm leading-relaxed text-muted lg:mt-0">
+                {product.description}
+              </p>
+              <p class="mt-3 font-mono text-[0.65rem] uppercase leading-relaxed tracking-wider text-muted lg:mt-0">
+                <span aria-hidden="true">● </span>
+                {product.status}
+              </p>
+              <a
+                href={product.href}
+                class="mt-3 inline-block font-mono text-[0.65rem] uppercase tracking-wider text-ink underline decoration-hairline underline-offset-4 hover:text-accent hover:decoration-accent lg:mt-0"
+              >
+                {product.linkLabel} ↗
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

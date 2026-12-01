@@ -1,0 +1,49 @@
+---
+const steps = [
+  {
+    title: "We talk.",
+    body: "A call or an email thread about the problem, not the feature list. If I am not the right builder for it, I will say so.",
+  },
+  {
+    title: "You get a plan.",
+    body: "The work is scoped in phases, each with a fixed price and a written plan before anything starts. No open-ended billing.",
+  },
+  {
+    title: "You watch it get built.",
+    body: "Every phase has a staging build you can click through, and it only counts as done when you sign off on it.",
+  },
+  {
+    title: "Launch, then I stick around.",
+    body: "Deployment, handover, and documentation, then ongoing maintenance if you want it. Most of my client work is repeat work.",
+  },
+];
+---
+
+<section id="process" class="border-b border-hairline">
+  <div class="mx-auto max-w-[76rem] px-4 py-16 sm:px-8 sm:py-20">
+    <p class="font-mono text-xs uppercase tracking-wider text-muted">
+      04 · How I work
+    </p>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+      You work with one person, start to finish. The person who scopes it is
+      the person who builds it.
+    </p>
+    <ol
+      class="mt-8 grid border border-hairline bg-panel sm:grid-cols-2 sm:divide-hairline"
+    >
+      {
+        steps.map((step, i) => (
+          <li class="border-b border-hairline px-5 py-6 last:border-b-0 sm:border-b-0 sm:odd:border-r sm:[&:nth-child(-n+2)]:border-b">
+            <span class="font-mono text-xs tracking-wider text-accent">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 class="mt-3 font-display text-lg font-medium tracking-tight">
+              {step.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

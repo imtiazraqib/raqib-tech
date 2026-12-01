@@ -1,0 +1,43 @@
+---
+const socials = [
+  { label: "GitHub", href: "https://github.com/imtiazraqib/?ref=raqib-tech" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/imtiazraqib/?ref=raqib-tech",
+  },
+  { label: "X", href: "https://x.com/ImtiazRaqib?ref=raqib-tech" },
+];
+---
+
+<footer class="border-t border-hairline bg-panel">
+  <div class="mx-auto max-w-[76rem] px-4 py-10 sm:px-8">
+    <div
+      class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p class="font-mono text-xs uppercase tracking-wider text-muted">
+        © 2026 Raqib Tech · Edmonton, Alberta
+      </p>
+      <ul class="flex items-center gap-5">
+        {
+          socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                class="font-mono text-xs uppercase tracking-wider text-ink underline decoration-hairline underline-offset-4 hover:text-accent hover:decoration-accent"
+              >
+                {social.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <p class="mt-6 border-t border-hairline pt-5 font-mono text-xs uppercase tracking-wider text-muted">
+      Personal site: <a
+        href="https://imtiazraqib.com/?ref=raqib-tech"
+        class="text-ink underline decoration-hairline underline-offset-4 hover:text-accent hover:decoration-accent"
+        >imtiazraqib.com</a
+      >
+    </p>
+  </div>
+</footer>
