@@ -28,7 +28,11 @@ built, sees proof, and emails. One page with anchored sections plus a 404.
 - Tailwind CSS `^4.3.5` via `@tailwindcss/vite` plugin (no `@astrojs/tailwind`).
 - `@astrojs/sitemap` `^3.7.6`. TypeScript strict via `astro/tsconfigs/strict`.
 - `netlify.toml`: `npm run build` -> `dist`, `NODE_VERSION = "22"`.
-- Fully static. No client JS, no React, no animation libraries.
+- Fully static. No client JS, no React, no animation libraries. Motion is
+  CSS-only and gated by `prefers-reduced-motion: no-preference`: sparse
+  beam pulses traveling hero grid lines (`.beam` divs, `--line`/`--col`
+  snap to the 56px pitch), `.inv-row` hover fill + accent bar, `.nav-link`
+  underline sweep, `.ext-link` arrow nudge, pulsing StatusDot.
 
 ## Design system (in `src/styles/global.css` `@theme`)
 
@@ -39,8 +43,11 @@ built, sees proof, and emails. One page with anchored sections plus a 404.
   IBM Plex Mono eyebrows/labels/numbers/tables.
 - Square corners, 1px hairline structure, no shadows, no gradients.
   Faint engineering grid behind hero only (`.hero-grid`).
-- Motifs: `NN · Section` eyebrows, `Item 0x` indices, `● STATUS` mono tags,
-  spec-table fact panels, inventory-column item rows.
+- Motifs: `NN · Section` eyebrows, `Item 0x` indices, pulsing status dots
+  (`src/components/StatusDot.astro`: live green `#34D399`, WIP amber
+  `#F59E0B`, animation off under reduced motion), spec-table fact panels,
+  inventory-column item rows. Status column shows lifecycle only
+  (`● LIVE` / `● WIP`); proof/pricing lines sit under item names.
 
 ## Conventions and gotchas
 
@@ -51,6 +58,8 @@ built, sees proof, and emails. One page with anchored sections plus a 404.
   testimonials. External URLs were pulled from imtiazraqib.com.
 - All outbound links carry `?ref=raqib-tech` for tracking. Exceptions:
   mailto links, internal anchors, and the canonical URL.
+- Product/tool icons are bundled in `public/icons/`, fetched from each
+  live site (favicon) or Chrome Web Store listing (extension og:image).
 - Store listings: AutoSkippy is on Chrome Web Store and Firefox Add-ons;
   GitFlowy is on Chrome Web Store plus the GitHub repo.
 - Headless Chrome on macOS clamps screenshot width to ~500px; narrow-viewport
