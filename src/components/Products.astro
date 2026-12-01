@@ -1,40 +1,46 @@
 ---
+import StatusDot from "./StatusDot.astro";
+
 const products = [
   {
     name: "Shiplog",
+    icon: "/icons/shiplog.ico",
+    note: "Pay once, from $49",
     description:
       "Changelogs for all your apps in one place. Write an update, and it publishes to a public page and a widget your users actually see.",
-    status: "Pay once, no subscription. From $49, one time.",
+    status: "live" as const,
     href: "https://shiplog.cc/?ref=raqib-tech",
-    linkLabel: "Visit",
   },
   {
     name: "FlexMyRun",
+    icon: "/icons/flexmyrun.ico",
+    note: "Free",
     description:
       "The trophy room for runners. Log a race, attach proof, and your personal record becomes a verified card on your own page.",
-    status: "Free, live at flexmy.run.",
+    status: "live" as const,
     href: "https://flexmy.run/?ref=raqib-tech",
-    linkLabel: "Visit",
   },
   {
     name: "BibCircle",
+    icon: "/icons/bibcircle.png",
+    note: "Free, community-run",
     description:
       "Local race bib transfers for Edmonton runners. Post a bib you cannot use, find one you need, no fees and no marketplace cut.",
-    status: "Free, community-run.",
+    status: "live" as const,
     href: "https://bibcircle.com/?ref=raqib-tech",
-    linkLabel: "Visit",
   },
   {
     name: "YapWrap",
+    icon: "/icons/yapwrap.ico",
+    note: "Free to start",
     description:
       "Collect video clips and written notes from friends and family into one shareable collection, for birthdays, graduations, and the days that deserve more than a group chat.",
-    status: "Free to start.",
-    href: "https://yapwrap.imtiazraqib.com/?ref=raqib-tech",
-    linkLabel: "Visit",
+    status: "wip" as const,
+    href: null,
   },
 ];
 
-const cols = "lg:grid-cols-[3.5rem_9rem_1fr_13rem_6rem]";
+const cols = "lg:grid-cols-[3.5rem_10rem_1fr_5.5rem_6.5rem]";
 ---
 
 <section id="products" class="border-b border-hairline">
@@ -43,8 +49,8 @@ const cols = "lg:grid-cols-[3.5rem_9rem_1fr_13rem_6rem]";
       02 · Products
     </p>
     <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-      Alongside client work, I build and run my own products. Each one is live,
-      and each one taught me something client work could not.
+      Alongside client work, I build and run my own products. Each one taught
+      me something client work could not.
     </p>
     <div class="mt-8 border border-hairline bg-panel">
       <div
@@ -60,25 +66,56 @@ const cols = "lg:grid-cols-[3.5rem_9rem_1fr_13rem_6rem]";
         {
           products.map((product, i) => (
             <li
-              class={`px-5 py-5 lg:grid ${cols} lg:items-baseline lg:gap-6`}
+              class={`inv-row px-5 py-5 lg:grid ${cols} lg:items-baseline lg:gap-6`}
             >
               <span class="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
                 Item {String(i + 1).padStart(2, "0")}
               </span>
-              <span class="mt-1 block font-medium lg:mt-0">{product.name}</span>
+              <span class="mt-1 block lg:mt-0">
+                <span class="flex items-center gap-2.5">
+                  <img
+                    src={product.icon}
+                    alt=""
+                    width="20"
+                    height="20"
+                    loading="lazy"
+                    class="h-5 w-5 shrink-0"
+                  />
+                  <span class="font-medium">{product.name}</span>
+                </span>
+                {product.note && (
+                  <span class="ml-[1.875rem] mt-1 block font-mono text-[0.6rem] uppercase tracking-wider text-muted">
+                    {product.note}
+                  </span>
+                )}
+              </span>
               <p class="mt-2 text-sm leading-relaxed text-muted lg:mt-0">
                 {product.description}
               </p>
-              <p class="mt-3 font-mono text-[0.65rem] uppercase leading-relaxed tracking-wider text-muted lg:mt-0">
-                <span aria-hidden="true">● </span>
-                {product.status}
+              <p class="mt-3 flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-wider text-muted lg:mt-0">
+                <StatusDot variant={product.status} />
+                {product.status === "live" ? "Live" : "WIP"}
               </p>
-              <a
-                href={product.href}
-                class="mt-3 inline-block font-mono text-[0.65rem] uppercase tracking-wider text-ink underline decoration-hairline underline-offset-4 hover:text-accent hover:decoration-accent lg:mt-0"
-              >
-                {product.linkLabel} ↗
-              </a>
+              {product.href ? (
+                <a
+                  href={product.href}
+                  class="ext-link mt-3 inline-block font-mono text-[0.65rem] uppercase tracking-wider text-ink underline decoration-hairline underline-offset-4 hover:text-accent hover:decoration-accent lg:mt-0"
+                >
+                  Visit <span class="arrow">↗</span>
+                </a>
+              ) : (
+                <span class="group relative mt-3 inline-block w-fit lg:mt-0">
+                  <span
+                    class="cursor-not-allowed font-mono text-[0.65rem] uppercase tracking-wider text-muted line-through decoration-hairline underline-offset-4"
+                    aria-disabled="true"
+                  >
+                    Visit ↗
+                  </span>
+                  <span class="pointer-events-none invisible absolute bottom-full left-0 z-10 mb-2 whitespace-nowrap border border-hairline bg-panel px-2.5 py-1.5 font-mono text-[0.6rem] normal-case tracking-normal text-ink opacity-0 motion-safe:transition-opacity motion-safe:duration-150 group-hover:visible group-hover:opacity-100">
+                    In build. Link goes live when it ships.
+                  </span>
+                </span>
+              )}
             </li>
           ))
         }

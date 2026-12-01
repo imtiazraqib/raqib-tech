@@ -7,7 +7,8 @@
   --color-muted: #5a6068;
   --color-hairline: #d8dad6;
   --color-accent: #ff4d00;
-  --color-live: #1e9e6a;
+  --color-live: #34d399;
+  --color-wip: #f59e0b;
 
   --font-display: "Space Grotesk", "Archivo", system-ui, sans-serif;
   --font-sans: "Archivo", system-ui, sans-serif;
@@ -58,4 +59,125 @@ section[id] {
       transparent 1px,
       transparent 56px
     );
+}
+
+/* Motion layer. Everything animated lives behind no-preference:
+   sparse beam pulses travel along the hero grid lines, and links,
+   rows, and process steps get tactile hover transitions. */
+@keyframes beam-x {
+  from {
+    transform: translateX(-140px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes beam-x-rev {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-140px);
+  }
+}
+
+@keyframes beam-y {
+  from {
+    transform: translateY(-110px);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+.beam {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beam {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+  }
+  .beam-h {
+    top: calc(56px * var(--line) - 1px);
+    left: 0;
+    width: 140px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 77, 0, 0.4) 50%,
+      transparent
+    );
+    animation: beam-x var(--dur, 9s) linear var(--delay, 0s) backwards infinite;
+  }
+  .beam-h.beam-rev {
+    animation-name: beam-x-rev;
+  }
+  .beam-v {
+    left: calc(56px * var(--col) - 1px);
+    top: 0;
+    width: 1px;
+    height: 110px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(255, 77, 0, 0.4) 50%,
+      transparent
+    );
+    animation: beam-y var(--dur, 11s) linear var(--delay, 0s) backwards infinite;
+  }
+
+  a {
+    transition:
+      color 150ms ease,
+      border-color 150ms ease,
+      background-color 150ms ease,
+      text-decoration-color 150ms ease;
+  }
+  .inv-row {
+    transition:
+      background-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .ext-link .arrow {
+    display: inline-block;
+    transition: transform 150ms ease;
+  }
+}
+
+.inv-row:hover {
+  background-color: var(--color-concrete);
+  box-shadow: inset 2px 0 0 0 var(--color-accent);
+}
+
+.ext-link:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link::after {
+    transition: transform 180ms ease;
+  }
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
 }

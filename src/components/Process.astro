@@ -33,7 +33,7 @@ const steps = [
     >
       {
         steps.map((step, i) => (
-          <li class="border-b border-hairline px-5 py-6 last:border-b-0 sm:border-b-0 sm:odd:border-r sm:[&:nth-child(-n+2)]:border-b">
+          <li class="border-b border-hairline px-5 py-6 last:border-b-0 hover:bg-concrete motion-safe:transition-colors sm:border-b-0 sm:odd:border-r sm:[&:nth-child(-n+2)]:border-b">
             <span class="font-mono text-xs tracking-wider text-accent">
               {String(i + 1).padStart(2, "0")}
             </span>

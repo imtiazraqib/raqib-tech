@@ -1,0 +1,15 @@
+---
+interface Props {
+  variant?: "live" | "wip";
+}
+
+const { variant = "live" } = Astro.props;
+const color = variant === "live" ? "bg-live" : "bg-wip";
+---
+
+<span class="relative inline-flex h-2 w-2 shrink-0">
+  <span
+    class={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 motion-reduce:animate-none ${color}`}
+  ></span>
+  <span class={`relative inline-flex h-2 w-2 rounded-full ${color}`}></span>
+</span>

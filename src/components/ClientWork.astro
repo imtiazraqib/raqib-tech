@@ -1,4 +1,6 @@
 ---
+import StatusDot from "./StatusDot.astro";
+
 const facts = [
   { term: "Client", value: "Respiratory Dynamics Group" },
   { term: "Type", value: "Custom inventory and point of sale" },
@@ -12,7 +14,7 @@ const facts = [
     <p class="font-mono text-xs uppercase tracking-wider text-muted">
       01 · Client work
     </p>
-    <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_21rem] lg:gap-14">
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_21rem] lg:items-center lg:gap-14">
       <div>
         <p class="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
           Item 01
@@ -37,19 +39,13 @@ const facts = [
           signs off before the next begins.
         </p>
       </div>
-      <dl
-        class="h-fit border border-hairline bg-panel font-mono text-xs lg:mt-8"
-      >
+      <dl class="h-fit border border-hairline bg-panel font-mono text-xs">
         {
           facts.map((fact) => (
             <div class="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-hairline px-4 py-3 last:border-b-0">
               <dt class="uppercase tracking-wider text-muted">{fact.term}</dt>
-              <dd>
-                {fact.live && (
-                  <span class="mr-1.5 text-live" aria-hidden="true">
-                    ●
-                  </span>
-                )}
+              <dd class="flex items-center gap-2">
+                {fact.live && <StatusDot variant="live" />}
                 {fact.value}
               </dd>
             </div>
